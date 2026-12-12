@@ -8,12 +8,10 @@ Self-hosted services on a Linux server.
 
 ## Setup notes
 
-- `terraform/.env`: `CLOUDFLARE_API_TOKEN` and the R2 state key (`AWS_*`)
-- `cloudflared/.env`: `tofu output -raw tunnel_token`
-- Tailscale: fallback for Cloudflare
-- Backups: see [backup/README.md](backup/README.md)
-
-| API token for | Permissions                                                          |
-| ------------- | -------------------------------------------------------------------- |
-| OpenTofu      | Cloudflare Tunnel, Zero Trust, Access: Apps and Policies, DNS (Edit) |
-| Caddy         | DNS (Edit), Zone (Read)                                              |
+1. Install mise, Docker and Tailscale, then `make install`
+2. Create config files from the `*.example` files
+3. Create a Zero Trust team and an R2 bucket for the OpenTofu state
+4. `make tofu-init`, `make tofu-plan`, then `make tofu-apply`
+5. `make up`
+6. [Set up backups](vaultwarden/backup/README.md), then `make auto-backup`
+7. On clients, sign in to your Zero Trust team with WARP, using an email in `warp_emails`
