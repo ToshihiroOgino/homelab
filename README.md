@@ -1,6 +1,6 @@
 # Homelab
 
-Self-hosted services on a Linux server, reachable only through Cloudflare WARP.
+Self-hosted services on a Linux server.
 
 ## Architecture
 
