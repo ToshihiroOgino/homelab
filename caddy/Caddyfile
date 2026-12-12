@@ -1,0 +1,13 @@
+(private) {
+	bind {$CADDY_IP}
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+	}
+}
+
+import /etc/caddy/sites/*.caddy
+
+*.{$DOMAIN} {
+	import private
+	abort
+}

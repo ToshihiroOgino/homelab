@@ -1,0 +1,1 @@
+0 4 * * * @REPO@/vaultwarden/backup.sh >> $HOME/vaultwarden-backup.log 2>&1

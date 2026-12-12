@@ -1,0 +1,7 @@
+[env]
+_.file = ["../.env", ".env"]
+TF_VAR_caddy_ip = "{{ env.CADDY_IP }}"
+TF_VAR_host_ip = "{{ env.HOST_IP }}"
+TF_VAR_ssh_subdomain = "{{ env.SSH_SUBDOMAIN }}"
+TF_VAR_domain = "{{ env.DOMAIN }}"
+TF_CLI_ARGS_init = "-backend-config=backend.hcl"

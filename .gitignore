@@ -1,0 +1,4 @@
+.env
+services/
+caddy/sites/*
+!caddy/sites/vault.caddy

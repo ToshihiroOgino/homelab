@@ -1,0 +1,4 @@
+vault.{$DOMAIN} {
+	import private
+	reverse_proxy vaultwarden:80
+}

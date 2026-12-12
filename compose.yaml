@@ -1,0 +1,52 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    env_file: vaultwarden/.env
+    environment:
+      SIGNUPS_ALLOWED: false
+      DISABLE_ICON_DOWNLOAD: true
+      ICON_CACHE_TTL: 0
+    volumes:
+      - ./vaultwarden/vw-data/:/data/
+    networks:
+      - backend
+
+  caddy:
+    build: ./caddy
+    container_name: caddy
+    restart: unless-stopped
+    env_file: caddy/.env
+    environment:
+      CADDY_IP: ${CADDY_IP:?}
+      DOMAIN: ${DOMAIN:?}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/sites/:/etc/caddy/sites/:ro
+      - ./caddy/data/:/data/
+      - ./caddy/config/:/config/
+    networks:
+      homelab:
+        ipv4_address: ${CADDY_IP:?}
+      backend:
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file: cloudflared/.env
+    networks:
+      - homelab
+
+networks:
+  homelab:
+    ipam:
+      config:
+        - subnet: ${HOMELAB_SUBNET:?}
+          gateway: ${HOST_IP:?}
+  backend:
+    internal: true
