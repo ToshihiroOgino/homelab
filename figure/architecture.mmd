@@ -1,0 +1,29 @@
+flowchart TB
+    client[Client] -- WARP --> zt
+
+    subgraph cf[Cloudflare]
+        zt[Zero Trust]
+        r2[(R2)]
+    end
+
+    zt -- Tunnel --> cloudflared
+
+    subgraph server[Linux]
+        subgraph docker[Docker]
+            cloudflared
+            caddy[Caddy]
+            subgraph backend[No Egress]
+                vaultwarden[Vaultwarden]
+            end
+        end
+        cloudflared --> caddy
+        cloudflared --> ssh[SSH]
+        caddy --> vaultwarden
+        caddy --> others[Other Services]
+    end
+
+    client -- Tailscale --> ssh
+    r2 -. Backup .- vaultwarden
+
+    classDef app fill:#ffffff,stroke:#000000,stroke-width:4px
+    class vaultwarden,others,ssh app

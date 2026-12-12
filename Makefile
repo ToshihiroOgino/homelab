@@ -1,3 +1,5 @@
+PUBLIC_URL = https://github.com/ToshihiroOgino/homelab.git
+
 .PHONY: install up down update reload vault-backup publish
 
 install:
@@ -21,6 +23,6 @@ vault-backup:
 	./vaultwarden/backup.sh
 
 publish:
-	git ls-remote --exit-code public main >/dev/null 2>&1 && git fetch -q public main || true
-	parent=$$(git rev-parse -q --verify refs/remotes/public/main); \
-	git push public "$$(git commit-tree 'HEAD^{tree}' $${parent:+-p $$parent} -m update):refs/heads/main"
+	git fetch -q $(PUBLIC_URL) main
+	msg=$$(mktemp) && trap 'rm -f "$$msg"' EXIT && $$(git var GIT_EDITOR) "$$msg" && test -s "$$msg" && \
+		git push $(PUBLIC_URL) "$$(git commit-tree 'HEAD^{tree}' -p FETCH_HEAD -F "$$msg"):refs/heads/main"
